@@ -46,11 +46,13 @@ syri2jbrowse --genomes genomes.txt --sr A_Bsyri.out --sr B_Csyri.out \
   stack order. A file is a FASTA (read from its `.fai` when present) or, tagged
   `ft:cl`, a chromosome-length table.
 - `--sr`: a `syri.out` or plotsr BEDPE per neighbouring pair, genomes 1 and 2
-  first.
+  first. A BEDPE start is 0-based, as plotsr reads it.
 - `--pair REF QRY FILE`: any other pair.
-- `--cfg`: plotsr's config file, for `syncol`, `invcol`, `tracol` and `dupcol`.
-- `-s`: the stacked view hides regions shorter than this, 10000 by default, as
-  plotsr does.
+- `--cfg`: plotsr's config file, for `syncol`, `invcol`, `tracol`, `dupcol` and
+  `alpha`, the stacked view's opacity (0.9 unless set).
+- `-s`: the stacked view hides regions shorter than this, 10000 by default.
+  plotsr hides them too but keeps every syntenic region, which a JBrowse filter
+  cannot single out.
 - `-o`: the output folder, default `syri_jbrowse`.
 
 The folder holds `config.json`, `syri.paf` (every region, its type in the
