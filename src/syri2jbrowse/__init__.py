@@ -18,7 +18,7 @@ import re
 import sys
 from urllib.parse import quote
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 
 # plotsr's config keys, the colors its sample config/base.cfg sets and an
 # opacity of our own. plotsr draws an inverted translocation or duplication as
@@ -220,9 +220,10 @@ def config(names, colors, opacity, lanes, has_regions, min_size):
         'name': 'SyRI regions',
         'assemblyNames': names,
         'adapter': {
-            'type': 'MultiGenomePAFAdapter',
+            'type': 'PAFAdapter',
             'uri': 'syri.paf',
             'attributeColumns': ['syri', 'color'],
+            **({'assemblyNameToPanSN': {n: n for n in names}} if len(names) < 3 else {}),
         },
     }
     if lanes:

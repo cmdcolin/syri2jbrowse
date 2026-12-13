@@ -18,6 +18,11 @@ pip install git+https://github.com/cmdcolin/syri2jbrowse
 
 Python 3.9 or later, no other dependencies.
 
+Its config needs JBrowse 2 after v5.0.0-beta.25 (or a build of main), whose
+`PAFAdapter` reads a PAF of many genomes. For v5.0.0-beta.25 or earlier, install
+0.1.0, which wrote `MultiGenomePAFAdapter`:
+`pip install git+https://github.com/cmdcolin/syri2jbrowse@v0.1.0`.
+
 ## Run
 
 It takes plotsr's arguments:

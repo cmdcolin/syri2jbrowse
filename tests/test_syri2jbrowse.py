@@ -85,6 +85,19 @@ class Syri2JbrowseTest(unittest.TestCase):
         )
         self.assertEqual(rows[1][13], 'color:Z:#FFA500')
 
+    def test_two_genomes_read_by_their_pansn_names(self):
+        self.write('genomes.txt', 'A.chrlen\tA\tft:cl\nB.chrlen\tB\tft:cl\n')
+        main(['--genomes', self.path('genomes.txt'), '--sr', self.path('A_Bsyri.out'), '-o', self.out])
+        with open(os.path.join(self.out, 'config.json')) as fh:
+            adapter = json.load(fh)['tracks'][0]['adapter']
+        self.assertEqual(adapter['type'], 'PAFAdapter')
+        self.assertEqual(adapter['assemblyNameToPanSN'], {'A': 'A', 'B': 'B'})
+
+    def test_three_genomes_read_by_name_without_a_mapping(self):
+        adapter = self.run_tool()['tracks'][0]['adapter']
+        self.assertEqual(adapter['type'], 'PAFAdapter')
+        self.assertNotIn('assemblyNameToPanSN', adapter)
+
     def test_a_plotsr_config_recolors(self):
         view = self.run_tool('--cfg', self.path('base.cfg'))['defaultSession']['views'][0]
         self.assertEqual(self.paf()[0][13], 'color:Z:#DEDEDE')
